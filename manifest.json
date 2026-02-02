@@ -1,0 +1,37 @@
+{
+  "name": "Booth商品フィルター",
+  "version": "1.0",
+  "manifest_version": 3,
+  "description": "所持しているBooth商品を削除または所持済みマークを表示",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Booth商品フィルター設定"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://booth.pm/ja/browse/*", "https://booth.pm/ja/search/*"],
+      "run_at": "document_end",
+      "all_frames": true,
+      "js": ["content-script.js"],
+      "css": ["content-style.css"]
+    },
+    {
+      "matches": [ "https://*.booth.pm/"],
+      "run_at": "document_end",
+      "all_frames": true,
+      "js": ["content-script-shop-items.js"],
+      "css": ["content-style.css"]
+    },
+    {
+      "matches": ["https://booth.pm/ja/items/*", "https://*.booth.pm/items/*"],
+      "run_at": "document_end",
+      "js": ["content-script-item.js"],
+      "css": ["content-style-item.css"]
+    }
+  ]
+}

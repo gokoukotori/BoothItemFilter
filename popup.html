@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booth商品フィルター</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Booth商品フィルター</h1>
+
+        <div class="section">
+            <h2>表示モード</h2>
+            <p class="description">所持済み商品の表示方法を選択してください</p>
+
+            <div class="mode-selector">
+                <label class="radio-option">
+                    <input type="radio" name="displayMode" value="hide" id="modeHide">
+                    <span class="radio-label">
+                        <strong>非表示</strong>
+                        <small>所持済み商品を完全に削除</small>
+                    </span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="displayMode" value="mark" id="modeMark">
+                    <span class="radio-label">
+                        <strong>所持済みマーク</strong>
+                        <small>商品に「所持済み」ラベルを表示</small>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="info-box">
+                <p>登録ID数: <span id="itemCount">0</span></p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="openOptions" class="button">詳細設定を開く</button>
+        </div>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

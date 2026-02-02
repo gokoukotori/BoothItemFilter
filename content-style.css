@@ -1,0 +1,62 @@
+/* 所持済み商品カードのスタイル */
+.booth-owned-item {
+    position: relative;
+    opacity: 0.7;
+    filter: grayscale(30%);
+}
+
+.booth-owned-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(252, 77, 80, 0.05);
+    pointer-events: none;
+    border: 2px solid rgba(252, 77, 80, 0.3);
+    border-radius: 8px;
+}
+
+/* 所持済みバッジのスタイル */
+.booth-owned-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #fc4d50 0%, #e63e41 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(252, 77, 80, 0.4);
+    pointer-events: none;
+    letter-spacing: 0.5px;
+}
+
+.booth-owned-badge::before {
+    content: '✓ ';
+    font-size: 14px;
+}
+
+/* ホバー時の効果 */
+.booth-owned-item:hover {
+    opacity: 0.85;
+}
+
+/* アニメーション */
+@keyframes fadeInBadge {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.booth-owned-badge {
+    animation: fadeInBadge 0.3s ease-out;
+}

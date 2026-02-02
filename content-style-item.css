@@ -1,0 +1,149 @@
+/* 所持済みトースト通知のスタイル */
+.booth-item-owned-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fc4d50 0%, #e63e41 100%);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(252, 77, 80, 0.4);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 10000;
+    min-width: 280px;
+    max-width: 400px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease-out;
+    pointer-events: auto;
+}
+
+.booth-item-owned-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.booth-item-owned-toast.hide {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.booth-item-owned-toast-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.booth-item-owned-toast-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.booth-item-owned-toast-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.booth-item-owned-toast-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.booth-item-owned-toast-close:active {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ホバー効果 */
+.booth-item-owned-toast:hover {
+    box-shadow: 0 6px 20px rgba(252, 77, 80, 0.5);
+    transform: translateY(-2px);
+}
+
+.booth-item-owned-toast.hide:hover {
+    transform: translateY(20px);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .booth-item-owned-toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        min-width: auto;
+        max-width: none;
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+
+    .booth-item-owned-toast-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
+    .booth-item-owned-toast-text {
+        font-size: 13px;
+    }
+
+    .booth-item-owned-toast-close {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    .booth-item-owned-toast {
+        box-shadow: 0 4px 16px rgba(252, 77, 80, 0.6);
+    }
+
+    .booth-item-owned-toast:hover {
+        box-shadow: 0 6px 20px rgba(252, 77, 80, 0.7);
+    }
+}
+
+/* アクセシビリティ: アニメーションを減らす設定に対応 */
+@media (prefers-reduced-motion: reduce) {
+    .booth-item-owned-toast {
+        transition: opacity 0.1s ease;
+        transform: none;
+    }
+
+    .booth-item-owned-toast.show {
+        transform: none;
+    }
+
+    .booth-item-owned-toast.hide {
+        transform: none;
+    }
+
+    .booth-item-owned-toast:hover {
+        transform: none;
+    }
+}
